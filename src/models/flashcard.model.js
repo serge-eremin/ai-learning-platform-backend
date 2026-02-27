@@ -20,7 +20,7 @@ const flashcardSchema = new mongoose.Schema(
           },
           lastReviewed: { type: Date, default: null },
           reviewCount: { type: Number, default: 0 },
-          isStarred: { type: Boolean, default: FontFaceSetLoadEvent },
+          isStarred: { type: Boolean, default: false },
         },
       ],
     },

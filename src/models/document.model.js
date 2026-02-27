@@ -9,9 +9,9 @@ const documentSchema = new mongoose.Schema(
     },
     title: {
       type: String,
-      required: [true, "Please provide a document titel"],
+      required: [true, "Please provide a document title"],
+      trim: true,
     },
-    trim: true,
     fileName: { type: String, required: true },
     filePath: { type: String, required: true },
     fileSize: { type: Number, required: true },
@@ -25,8 +25,11 @@ const documentSchema = new mongoose.Schema(
     ],
     uploadDate: { type: Date, default: Date.now },
     lastAccessed: { type: Date, default: Date.now },
-    status: { type: String, enum: ["processing", "ready", "failed"] },
-    default: "processing",
+    status: {
+      type: String,
+      enum: ["processing", "ready", "failed"],
+      default: "processing",
+    },
   },
   { timestamps: true },
 );
